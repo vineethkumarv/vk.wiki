@@ -1,4 +1,4 @@
-# UVM Objection 
+# UVM Objections 
 * Objections are used to stop the simulation process. 
 * Using this simulator knows where to start and stop the simulation.When number of raised objections are equal to number of dropped objections then the simulation stops.
 * To make the simulator when to go for extract phase we use objections.
