@@ -85,7 +85,8 @@ When the sequence is started explicitly, the starting_phase member is null, so t
 
 ## Set drain time    
 Drain time is the time for which the simulation halts after the last objection is dropped in a phase,It is the actual time at which the phase is ended.
-* We can set drain time in any phase before run phase. usually done in test.     
+* We can set drain time in any phase before run phase. usually done in test,and is valid to that phase only.    
+* suppose you have apiece of code to be executed with some delay in top module after calling the `run_test()` then we will set drain time to that amount of delay needed in run phase.
 syntax:    
 
           phase.phase_done.set_drain_time(this,2);  
@@ -114,6 +115,7 @@ Here when the test `ex_test` is being called each and every phase in it is calle
 ## phase_ready_to_end  
 * phase_ready_to_end() is called whenever the total objection count for the current phase decrements to 0.  
 * For every type of phase, phase_ready_to_end will be iterated for 19 times. After this iteration, all forks will be killed.  
-*  If the objection is raised and dropped in phase_ready_to_end(), it will be called again. To avoid endless loops, there is a maximum count of phase_ready_to_end() that defaults to 20.  
+* If the objection is raised and dropped in phase_ready_to_end(), it will be called again. To avoid endless loops, there is a maximum count of phase_ready_to_end() that defaults to 20.    
+  
 
 [Github lab link](https://github.com/vineethkumarv/vk/blob/master/ph_r_en.sv)
