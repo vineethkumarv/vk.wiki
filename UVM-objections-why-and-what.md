@@ -113,8 +113,8 @@ Here when the test `ex_test` is being called each and every phase in it is calle
 [Git lablink ](https://github.com/vineethkumarv/vk/blob/master/obj_uvm.sv)    
  
 ## phase_ready_to_end  
-* phase_ready_to_end() is called whenever the total objection count for the current phase decrements to 0.  
-* For every type of phase, phase_ready_to_end will be iterated for 19 times. After this iteration, all forks will be killed.  
+* phase_ready_to_end() is called whenever the total objection count for the current phase decrements to 0. It will be called at the end of each phase as we have a total of 20 phases it will be called for 20 times.   
+* For every type of phase, phase_ready_to_end will be iterated for 20 times. After this iteration, all forks will be killed.  
 * If the objection is raised and dropped in phase_ready_to_end(), it will be called again. To avoid endless loops, there is a maximum count of phase_ready_to_end() that defaults to 20.    
   
 
